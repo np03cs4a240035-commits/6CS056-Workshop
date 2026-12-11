@@ -8,21 +8,58 @@ use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
-    // Display all students
+    // Return only the student page.
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
+        return view('student.list');
+    }
+
+    // Fetch student data, search and pagination.
+    public function data(Request $request)
+    {
+        $search = trim($request->query('search', ''));
+
+        $page = max(1, (int) $request->query('page', 1));
+
+        $perPage = 10;
+
+        // Create the student query.
+        $query = Student::query();
+
+        // Apply search if a search term exists.
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        // Calculate total students.
+        $totalStudents = (clone $query)->count();
+
+        // Calculate the last page.
+        $lastPage = max(1, (int) ceil($totalStudents / $perPage));
+
+        // Prevent requests for pages outside the available range.
+        $page = min($page, $lastPage);
+
+        // Retrieve only the students for the requested page.
+        $students = $query
+            ->latest()
+            ->take($perPage)
+            ->skip(($page - 1) * $perPage)
+            ->get();
+
+        // Return JSON response.
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
         ]);
     }
 
-    // Show create student form
     public function create()
     {
         return view('student.create');
     }
 
-    // Store a new student
     public function store(Request $request)
     {
         $student = Student::create(
@@ -34,23 +71,16 @@ class StudentController extends Controller
             ->with('success', "Student {$student->name} created successfully!");
     }
 
-    // Display a single student
     public function show(Student $student)
     {
-        return view('student.detail', [
-            'student' => $student,
-        ]);
+        return view('student.detail', ['student' => $student]);
     }
 
-    // Show edit student form
     public function edit(Student $student)
     {
-        return view('student.edit', [
-            'student' => $student,
-        ]);
+        return view('student.edit', ['student' => $student]);
     }
 
-    // Update student details
     public function update(Request $request, Student $student)
     {
         $student->update(
@@ -62,7 +92,6 @@ class StudentController extends Controller
             ->with('success', 'Student updated successfully!');
     }
 
-    // Delete a student
     public function destroy(Student $student)
     {
         $student->delete();
@@ -72,7 +101,6 @@ class StudentController extends Controller
             ->with('success', 'Student deleted successfully!');
     }
 
-    // Shared validation rules (Step 11 - DRY)
     private function rules(?Student $student = null): array
     {
         return [
@@ -86,9 +114,7 @@ class StudentController extends Controller
             ],
 
             'phone' => 'required|string|max:20',
-
             'address' => 'nullable|string|max:500',
-
             'date_of_birth' => 'nullable|date',
         ];
     }
