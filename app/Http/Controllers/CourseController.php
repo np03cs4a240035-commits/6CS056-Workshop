@@ -8,18 +8,17 @@ use Illuminate\Support\Facades\Gate;
 
 class CourseController extends Controller
 {
-    public function index(Request $request)
-    {
-        $user = $request->user();
 
-        if ($user->role === 'admin') {
-            $courses = Course::latest()->get();
-        } else {
-            $courses = $user->courses()->latest()->get();
-        }
+public function index(Request $request)
+{
+    $courses = $request->user()->role === 'admin'
+        ? Course::latest()->paginate(10)
+        : $request->user()->courses()->latest()->paginate(10);
 
-        return view('course.list', compact('courses'));
-    }
+    return view('course.list', compact('courses'));
+}
+
+    
 
     // Search courses using Fetch API.
     public function search(Request $request)

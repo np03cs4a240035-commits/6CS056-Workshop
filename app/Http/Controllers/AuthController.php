@@ -26,7 +26,7 @@ class AuthController extends Controller
 
             $request->session()->regenerate();
 
-            return redirect()->route('courses.index')
+            return redirect()->route('dashboard')
                 ->with('success', 'Login successful!');
         }
 
@@ -60,7 +60,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('courses.index')
+        return redirect()->route('dashboard')
             ->with('success', 'Registration successful!');
     }
 

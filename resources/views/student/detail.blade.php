@@ -1,34 +1,53 @@
 
 <x-layouts.app title="Student Details">
 
-    <h1>Student Details</h1>
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5 sm:p-8">
 
-    <p><strong>ID:</strong> {{ $student->id }}</p>
+            <h1 class="text-2xl font-bold text-gray-900 mb-6">
+                Student Details
+            </h1>
 
-    <p><strong>Name:</strong> {{ $student->name }}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-    <p><strong>Email:</strong> {{ $student->email }}</p>
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">Name</p>
+                    <p class="text-base font-semibold text-gray-900">
+                        {{ $student->name }}
+                    </p>
+                </div>
 
-    <p><strong>Phone:</strong> {{ $student->phone }}</p>
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">Email</p>
+                    <p class="text-base font-semibold text-gray-900">
+                        {{ $student->email }}
+                    </p>
+                </div>
 
-    <p><strong>Address:</strong> {{ $student->address }}</p>
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">Phone</p>
+                    <p class="text-base font-semibold text-gray-900">
+                        {{ $student->phone ?? 'Not provided' }}
+                    </p>
+                </div>
 
-    <p>
-        <strong>Date of Birth:</strong>
-        {{ $student->date_of_birth?->format('d M Y') }}
-    </p>
+            </div>
 
-    <p>
-        <strong>Age:</strong>
-        {{ $student->age ?? 'Not available' }}
-    </p>
+            <div class="flex flex-wrap gap-3 mt-8">
 
-    <a href="{{ route('students.edit', $student) }}" class="btn">
-        Edit Student
-    </a>
+                <a href="{{ route('students.index') }}"
+                   class="inline-flex items-center rounded-lg bg-gray-200 px-4 py-2 text-gray-700 hover:bg-gray-300 font-medium">
+                    Back
+                </a>
 
-    <a href="{{ route('students.index') }}">
-        Back to Students
-    </a>
+                <a href="{{ route('students.edit', $student) }}"
+                   class="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 font-medium">
+                    Edit Student
+                </a>
+
+            </div>
+
+        </div>
+    </div>
 
 </x-layouts.app>

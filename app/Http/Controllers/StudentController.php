@@ -8,11 +8,12 @@ use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
-    // Return only the student page.
     public function index()
-    {
-        return view('student.list');
-    }
+{
+    $students = Student::latest()->paginate(10);
+
+    return view('student.list', compact('students'));
+}
 
     // Fetch student data, search and pagination.
     public function data(Request $request)

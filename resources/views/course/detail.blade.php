@@ -1,31 +1,46 @@
 
 <x-layouts.app title="Course Details">
 
-    <h1>Course Details</h1>
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5 sm:p-8">
 
-    <p><strong>ID:</strong> {{ $course->id }}</p>
+            <h1 class="text-2xl font-bold text-gray-900 mb-6">
+                Course Details
+            </h1>
 
-    <p><strong>Name:</strong> {{ $course->name }}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-    <p><strong>Description:</strong> {{ $course->description }}</p>
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">Course Name</p>
+                    <p class="text-base font-semibold text-gray-900">
+                        {{ $course->name }}
+                    </p>
+                </div>
 
-    <p><strong>Duration:</strong> {{ $course->duration }} weeks</p>
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">Course ID</p>
+                    <p class="text-base font-semibold text-gray-900">
+                        {{ $course->id }}
+                    </p>
+                </div>
 
-    <p><strong>Fee:</strong> {{ number_format($course->fee, 2) }}</p>
+            </div>
 
-    <p><strong>Difficulty:</strong> {{ $course->difficulty }}</p>
+            <div class="flex flex-wrap gap-3 mt-8">
 
-    <p>
-        <strong>Active:</strong>
-        {{ $course->is_active ? 'Yes' : 'No' }}
-    </p>
+                <a href="{{ route('courses.index') }}"
+                   class="inline-flex items-center rounded-lg bg-gray-200 px-4 py-2 text-gray-700 hover:bg-gray-300 font-medium">
+                    Back
+                </a>
 
-    <a href="{{ route('courses.edit', $course) }}" class="btn">
-        Edit Course
-    </a>
+                <a href="{{ route('courses.edit', $course) }}"
+                   class="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 font-medium">
+                    Edit Course
+                </a>
 
-    <a href="{{ route('courses.index') }}">
-        Back to Courses
-    </a>
+            </div>
+
+        </div>
+    </div>
 
 </x-layouts.app>
